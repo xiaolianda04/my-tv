@@ -26,12 +26,29 @@ var rule = {
             if (!more || !more.list.length) break;
             episodes = episodes.concat(more.list);
         }
-        VOD = {vod_name:v.info.title, vod_pic:episodes[0].img, vod_content:v.info.desc, vod_play_from:'mgtv',
-            vod_play_url:episodes.filter(e => e.url).map(e => clean(e.t4 || e.t1)+'$'+(e.url.startsWith('/') ? 'https://www.mgtv.com' : '')+e.url).join('#')};
+        // 分页可能重复返回同一视频。按地址去重，保留同名的预告和正片。
+        const seen = new Set();
+        const playlist = [];
+        for (const e of episodes) {
+            if (!e.url) continue;
+            const url = e.url.startsWith('/') ? 'https://www.mgtv.com' + e.url : e.url;
+            if (seen.has(url)) continue;
+            seen.add(url);
+            const tags = [e.t4 || e.t1 || '播放'];
+            if ((e.corner || []).some(c => c.font === '预' || c.font === '预告')) tags.push('预告');
+            if (String(e.isvip) === '1') tags.push('VIP');
+            if (e.time) tags.push(e.time);
+            playlist.push(clean(tags.join(' ')) + '$' + url);
+        }
+        VOD = {vod_name:v.info.title, vod_pic:episodes.length ? episodes[0].img : '', vod_content:v.info.desc,
+            vod_play_from:'电脑页$$$手机页', vod_play_url:[playlist.join('#'), playlist.join('#')].join('$$$')};
     `,
     play_parse: true,
+    // 官方剧集页交由客户端加载，保留查询参数，区分手机与电脑页面。
     lazy: `js:
-        // 保留官方剧集页，由客户端处理网页播放。
-        input = {parse:1, jx:0, url:input};
-    `
+        const mobile = flag === '手机页';
+        const origin = 'https://' + (mobile ? 'm' : 'www') + '.mgtv.com';
+        const page = input.replace(/^(https?:)?[/][/](www|m)[.]mgtv[.]com[/]/i, origin + '/');
+        input = {parse:1, jx:0, url:page, header:{'User-Agent':mobile ? MOBILE_UA : PC_UA, Referer:origin + '/'}};
+    `,
 };
