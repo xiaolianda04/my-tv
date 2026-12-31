@@ -1,1 +1,39 @@
 
+{
+  "sites": [
+    {
+      "key": "iqiyi_js",
+      "name": "爱奇艺(1080P官源)",
+      "type": 3,
+      "api": "https://gitlab.com",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "https://githubusercontent.com"
+    }
+  ],
+  "parses": [
+    {
+      "name": "官解1",
+      "type": 1,
+      "url": "http://huohua.vip",
+      "ext": {
+        "flag": ["qq", "腾讯", "qiyi", "爱奇艺", "奇艺", "youku", "优酷", "mgtv", "芒果"],
+        "header": { "User-Agent": "okhttp/4.1.0" }
+      }
+    },
+    {
+      "name": "虾米解析",
+      "type": 0,
+      "url": "https://xmflv.com",
+      "ext": {
+        "flag": ["qq", "腾讯", "qiyi", "爱奇艺", "奇艺", "youku", "优酷", "mgtv", "芒果"]
+      }
+    },
+    {
+      "name": "PM解析",
+      "type": 0,
+      "url": "https://playm3u8.cn"
+    }
+  ]
+}
