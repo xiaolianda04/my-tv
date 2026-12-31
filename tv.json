@@ -4,11 +4,11 @@
       "key": "iqiyi_js",
       "name": "爱奇艺",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
+      "api": "https://raw.githubusercontent.com/xiaolianda04/my-tv/main/lib/drpy2.min.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "ext": "./js/aiqiyi.js"
+      "ext": "https://raw.githubusercontent.com/xiaolianda04/my-tv/main/js/aiqiyi.js"
     }
   ]
 }
