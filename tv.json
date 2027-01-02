@@ -154,6 +154,51 @@
       "name": "如意 | 采集",
       "type": 1,
       "api": "https://cj.rycjapi.com/api.php/provide/vod/"
+    },
+    {
+      "key": "热播影视",
+      "name": "热映 | APP",
+      "type": 3,
+      "api": "csp_AppRJ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "ext": {
+        "url": "http://v.rbotv.cn"
+      },
+      "changeable": 1,
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.28.png;md5;590b2444b4054d9341847dcc5647b8fd"
+    },
+    {
+      "key": "看剧么",
+      "name": "观剧么 | APP",
+      "type": 3,
+      "api": "csp_KanJuMe",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.28.png;md5;590b2444b4054d9341847dcc5647b8fd"
+    },
+    {
+      "key": "八戒影视",
+      "name": "天蓬 | 影视",
+      "type": 3,
+      "api": "csp_AppBJ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.28.png;md5;590b2444b4054d9341847dcc5647b8fd"
+    },
+    {
+      "key": "懂片",
+      "name": "识片 | 影视",
+      "type": 3,
+      "api": "csp_DongPian",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/jar/easy12.28.png;md5;590b2444b4054d9341847dcc5647b8fd"
     }
   ]
 }
